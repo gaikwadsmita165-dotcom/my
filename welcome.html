@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>for u mamm 💖</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:#111;
+  text-align:center;
+}
+
+/* LAMP */
+#lampSection{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#lampArea{
+  cursor:pointer;
+  position:relative;
+}
+
+#glow{
+  position:absolute;
+  top:-50px;
+  left:50%;
+  transform:translateX(-50%);
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle, rgba(255,255,200,0.8), transparent 70%);
+  opacity:0;
+  transition:0.5s;
+  pointer-events:none;
+}
+
+#lampArea.on #glow{
+  opacity:1;
+}
+
+/* GALLERY */
+#gallerySection{
+  display:none;
+  background:#fafafa;
+  padding-bottom:50px;
+  max-height:100vh;       
+  overflow-y:auto;
+}
+
+h1{
+  padding-top:30px;
+}
+
+/* 3-column fixed grid */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3, 250px);
+  gap:20px;
+  justify-content:center;
+  margin-top:40px;
+}
+
+.card{
+  width:250px;
+  height:250px;
+  perspective:1000px;
+  cursor:pointer;
+}
+
+.card-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transition:transform 0.6s;
+  transform-style:preserve-3d;
+}
+
+.card.flip .card-inner{
+  transform:rotateY(180deg);
+}
+
+.card-front, .card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  backface-visibility:hidden;
+}
+
+.card-front img{
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+.card-back{
+  background:linear-gradient(to right, #ff9a9e, #fad0c4);
+  color:#333;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+  transform:rotateY(180deg);
+  font-size:16px;
+  font-weight:bold;
+}
+
+#nextBtn{
+  margin-top:30px;
+  padding:12px 25px;
+  font-size:18px;
+  background:blue;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#nextBtn:hover{
+  background:darkblue;
+}
+
+/* Responsive for small screens */
+@media screen and (max-width:800px){
+  .gallery{
+    grid-template-columns:repeat(2, 200px);
+  }
+  .card{
+    width:200px;
+    height:200px;
+  }
+}
+
+@media screen and (max-width:500px){
+  .gallery{
+    grid-template-columns:repeat(1, 100%);
+  }
+  .card{
+    width:100%;
+    height:200px;
+  }
+}
+
+</style>
+
+<script>
+window.onload = function() {
+  let music = document.getElementById("bgMusic");
+
+  let savedTime = localStorage.getItem("musicTime");
+  if(savedTime){
+    music.currentTime = savedTime;
+  }
+
+  music.play().catch(() => {
+    document.body.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+
+  setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+  }, 1000);
+}
+
+let isOn = false;
+
+function toggleLamp(){
+  const lamp = document.getElementById("lampArea");
+
+  if(!isOn){
+    isOn = true;
+    lamp.classList.add("on");
+
+    setTimeout(() => {
+      document.getElementById("lampSection").style.display = "none";
+      document.getElementById("gallerySection").style.display = "block";
+      document.body.style.background = "#fafafa";
+    }, 1000);
+  }
+}
+
+function flipCard(card){
+  card.classList.toggle("flip");
+}
+
+function goNext(){
+   window.location.href="letter.html"
+}
+
+</script>
+
+</head>
+
+<body>
+  <audio id="bgMusic" loop>
+    <source src="image/music.mpeg" type="audio/mpeg">
+  </audio>
+
+<!-- LAMP -->
+<div id="lampSection">
+  <div id="lampArea" onclick="toggleLamp()">
+    <div id="glow"></div>
+
+    <svg width="300" height="400" viewBox="0 0 120 150">
+      <ellipse cx="60" cy="30" rx="50" ry="25" fill="white"/>
+      <rect x="55" y="30" width="10" height="90" fill="white"/>
+      <rect x="30" y="120" width="60" height="15" rx="8" fill="white"/>
+      <line x1="90" y1="40" x2="90" y2="100" stroke="orange" stroke-width="3"/>
+      <circle cx="90" cy="110" r="6" fill="orange"/>
+    </svg>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallerySection">
+
+<h1>Photo Gallery 💖</h1>
+
+<div class="gallery">
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/37.jpeg"></div>
+<div class="card-back">'You are not just a teacher, you are our inspiration ❤️'</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/42.jpeg"></div>
+<div class="card-back">'Your guidance makes our future brighter ✨'</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/43.jpeg"></div>
+<div class="card-back">'You make even the hardest lessons feel easy 😊'</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/46.jpeg"></div>
+<div class="card-back">Your care feels like a mother 💖</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/34.jpeg"></div>
+<div class="card-back">'We are truly lucky to have a teacher like you 🙏'</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/27.jpeg"></div>
+<div class="card-back">You are more than just a teacher to us. You are a guide, a mentor, and an inspiration. ✨</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/17.jpeg"></div>
+<div class="card-back">'A great teacher inspires hearts ❤️'</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/23.jpeg"></div>
+<div class="card-back">'You are the best teacher in our life ❤️'</div>
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+<div class="card-front"><img src="image/19.jpeg"></div>
+<div class="card-back">Thank you for everything 💐</div>
+</div>
+</div>
+
+</div>
+
+<button id="nextBtn" onclick="goNext()">Next Page ➡️</button>
+
+</div>
+
+</body>
+</html>

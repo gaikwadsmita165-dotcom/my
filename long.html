@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Message</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial;
+  color:white;
+  overflow:hidden;
+}
+
+/* galaxy stars */
+.star{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  animation:move 10s linear infinite;
+}
+@keyframes move{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(100vh);opacity:0;}
+}
+
+/* letter box */
+.letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:white;
+  color:black;
+  padding:30px;
+  max-width:500px;
+  max-height:80vh;  /* scrollable if content exceeds */
+  border-radius:10px;
+  text-align:center;
+  overflow-y:auto;   /* scroll */
+  animation:openLetter 2s forwards;
+}
+@keyframes openLetter{
+0%{transform:translate(-50%,-50%) scale(0)}
+100%{transform:translate(-50%,-50%) scale(1)}
+}
+
+/* slideshow */
+.slideshow{
+  margin-top:20px;
+}
+.slideshow img{
+  width:100%;
+  max-width:500px;
+  height:auto;
+  border-radius:10px;
+}
+
+/* panda love button */
+.loveBtn{
+  display:block;
+  margin:20px auto 0 auto;
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:pink;
+  color:black;
+  cursor:pointer;
+  transition:0.3s;
+}
+.loveBtn:hover{
+  background:red;
+  color:white;
+  transform:scale(1.1);
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" autoplay loop>
+  <source src="image/music.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="letter">
+
+<h1>💌 Dear Teacher 💌</h1>
+
+<p>
+Thank you for your dedication, patience, and guidance.<br>
+You inspire us every day to learn new things and believe in ourselves.<br>
+Your encouragement and knowledge make a huge difference in our lives.<br>
+We are truly grateful to have a teacher like you who always supports us and motivates us to achieve our dreams.
+</p>
+
+<div class="slideshow">
+<img id="slide" src="https://picsum.photos/500?1">
+</div>
+
+<button class="loveBtn" onclick="nextPage()">🐼</button>
+
+</div>
+
+<script>
+// 🎵 MUSIC CONTINUE
+window.onload = function() {
+  let music = document.getElementById("bgMusic");
+  let savedTime = localStorage.getItem("musicTime");
+  if(savedTime) music.currentTime = savedTime;
+  music.play().catch(() => {
+    document.body.addEventListener("click", () => { music.play(); }, { once:true });
+  });
+  setInterval(() => { localStorage.setItem("musicTime", music.currentTime); }, 1000);
+}
+
+/* galaxy stars */
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.width="2px";
+star.style.height="2px";
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+star.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(star);
+}
+
+/* slideshow */
+var images=[
+  "image/20.jpeg",
+  "image/16.jpeg",
+  "image/26.jpeg",
+  "image/49.jpeg"
+];
+var i=0;
+function slideShow(){
+  document.getElementById("slide").src=images[i];
+  i++;
+  if(i>=images.length) i=0;
+}
+setInterval(slideShow,2000);
+
+/* next page */
+function nextPage(){
+  let music = document.getElementById("bgMusic");
+  localStorage.setItem("musicTime", music.currentTime);
+  window.location.href="video.html";
+}
+</script>
+
+</body>
+</html>

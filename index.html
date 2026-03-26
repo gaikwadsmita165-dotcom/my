@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Heyy my fav mam 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 🌄 Background Image */
+    background-image: url("image/14.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: Arial;
+  }
+
+  .container {
+    background: rgba(255,255,255,0.85);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* ✅ Same size inputs */
+  input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 220px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  /* 👁️ Password box */
+  .password-box {
+    position: relative;
+    width: 220px;
+    margin: auto;
+  }
+
+  .password-box input {
+    width: 100%;
+    padding-right: 40px;
+  }
+
+  .eye {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: hotpink;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: deeppink;
+  }
+
+  #msg {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="image/music.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Heyy mam 💘</h1>
+
+  <input type="text" placeholder="Username" id="username" />
+
+  <!-- 👁️ Password -->
+  <div class="password-box">
+    <input type="password" placeholder="Password" id="password" />
+    <span class="eye" onclick="togglePassword()">👁️</span>
+  </div>
+
+  <button onclick="login()">I Love youuuu my all time fav mam✨</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+  // 🎵 autoplay fix
+  window.onload = function() {
+    var music = document.getElementById("bgMusic");
+    music.play().catch(() => {
+      document.body.addEventListener("click", () => {
+        music.play();
+      }, { once: true });
+    });
+  }
+
+  // 👁️ show/hide password
+  function togglePassword() {
+    var pass = document.getElementById("password");
+
+    if (pass.type === "password") {
+      pass.type = "text";
+    } else {
+      pass.type = "password";
+    }
+  }
+
+  // 🔐 login
+  function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if (user === "mam" && pass === "rajashreemam") {
+      document.getElementById("msg").innerHTML = "💖 Welcome Mam 💖";
+      window.location.href = "welcome.html";
+    } else {
+      document.getElementById("msg").innerHTML = "❌ Wrong Username or Password";
+    }
+  }
+</script>
+
+</body>
+</html>

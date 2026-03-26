@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Surprise</title>
+
+<style>
+body{
+  margin:0;   
+  padding:0;
+  background:linear-gradient(pink,purple);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+.heart{
+  font-size:90px;
+  cursor:pointer;
+  animation:beat 1s infinite;
+  z-index:5;
+}
+
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+.card{
+  display:none;
+  position:absolute;
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  width:320px;
+  box-shadow:0 0 25px rgba(0,0,0,0.3);
+  z-index:10;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.explode{
+  position:absolute;
+  font-size:25px;
+  animation:explode 2s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{
+    transform:translate(0,0) scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:translate(var(--x),var(--y)) scale(0.5);
+    opacity:0;
+  }
+}
+
+.fall{
+  position:absolute;
+  color:red;
+  font-size:20px;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-10px);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🎵 SAME MUSIC -->
+<audio id="bgMusic" autoplay loop>
+  <source src="image/music.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="heart" onclick="heartExplosion()">❤️</div>
+
+<div class="card" id="card">
+  <h1>Surprise!</h1>
+  <p>
+    Dear Teacher ❤️<br><br>
+    Thank you for guiding us, supporting us and inspiring us every day.
+    You are not just our teacher but our mentor and role model.
+    We are very lucky to have a teacher like you.
+  </p>
+  <button onclick="nextPage()">🐼</button>
+</div>
+
+<script>
+// 🎵 MUSIC CONTINUE
+window.onload = function() {
+  let music = document.getElementById("bgMusic");
+
+  let savedTime = localStorage.getItem("musicTime");
+
+  if(savedTime){
+    music.currentTime = savedTime;
+  }
+
+  music.play().catch(() => {
+    document.body.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+
+  // 🔥 keep updating
+  setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+  }, 1000);
+}
+
+// 💖 explosion
+function heartExplosion(){
+  for(let i=0;i<150;i++){   // 🔥 1000 → 150 (lag कमी)
+    let heart=document.createElement("div");
+    heart.className="explode";
+    heart.innerHTML="❤️";
+
+    let x=(Math.random()-0.5)*800+"px";
+    let y=(Math.random()-0.5)*800+"px";
+
+    heart.style.setProperty("--x",x);
+    heart.style.setProperty("--y",y);
+
+    heart.style.left="50%";
+    heart.style.top="50%";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },2000);
+  }
+
+  setTimeout(()=>{
+    document.getElementById("card").style.display="block";
+    startRain();
+  },1500)
+}
+
+// 💖 rain
+function startRain(){
+  setInterval(createHeart,300);
+}
+
+function createHeart(){
+  var heart=document.createElement("div");
+  heart.className="fall";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{ heart.remove(); },3000)
+}
+
+// ➡️ next page
+function nextPage(){
+  let music = document.getElementById("bgMusic");
+  localStorage.setItem("musicTime", music.currentTime);
+
+  window.location.href="long.html";
+}
+</script>
+
+</body>
+</html>
